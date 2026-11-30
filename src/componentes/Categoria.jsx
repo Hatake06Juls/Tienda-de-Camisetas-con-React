@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import MostrarCategoria from "./MostrarCategoria";
-import axios from "axios";
+import api from "../servicios/api";
 
 function Categoria() {
   const [categorias, setCategorias] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:8080/api/categorias")
+api
+  .get("/categorias")
       .then((response) => {
         setCategorias(response.data);
         console.log(response.data)
